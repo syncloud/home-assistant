@@ -227,10 +227,9 @@ func (i *Installer) UpdateConfigs() error {
 	}
 
 	hacsLink := path.Join(i.haConfigDir, "custom_components", "hacs")
-	hacsPath := path.Join(i.appDir, "custom_components", "hacs")
-	_, err = os.Stat(hacsLink)
-	if os.IsNotExist(err) {
-		err = os.Symlink(hacsPath, hacsLink)
+	info, err := os.Lstat(hacsLink)
+	if err == nil && info.Mode()&os.ModeSymlink != 0 {
+		err = os.Remove(hacsLink)
 		if err != nil {
 			return err
 		}
