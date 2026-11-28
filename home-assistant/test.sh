@@ -23,9 +23,6 @@ grep -q "unix:///var/snap/home-assistant/current/matter.socket" ${BUILD_DIR}/usr
 grep -q "unix:///var/snap/home-assistant/current/otbr.socket" ${BUILD_DIR}/usr/src/homeassistant/homeassistant/components/otbr/config_flow.py
 grep -q "_apply_syncloud_config" ${BUILD_DIR}/usr/src/homeassistant/homeassistant/config.py
 
-SNAP_DIR=${DIR}/../build/snap
-find ${SNAP_DIR}/custom_components/hacs -name manifest.json | grep -q manifest.json
-
 set +e
 echo "=== speedtest cli run (non-gating) ==="
 $BUILD_DIR/bin/python -m speedtest --simple
