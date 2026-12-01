@@ -56,7 +56,8 @@ def test_activate_device(device):
     assert response.status_code == 200, response.text
 
 
-def test_install(app_archive_path, device_host, device_session, device_password, domain):
+def test_install(app_archive_path, device, device_host, device_session, device_password, domain):
+    device.run_ssh('rm -f /.dockerenv')
     local_install(device_host, device_password, app_archive_path)
     wait_for_installer(device_session, domain)
 

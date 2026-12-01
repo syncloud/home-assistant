@@ -29,3 +29,7 @@ sed -i 's#/opt/libjpeg-turbo/lib64/libturbojpeg.so#/snap/home-assistant/current/
 cp ${DIR}/python ${BUILD_DIR}/bin
 cp ${DIR}/ffmpeg ${BUILD_DIR}/bin
 cp ${DIR}/ffprobe ${BUILD_DIR}/bin
+
+mkdir -p ${BUILD_DIR}/venv/bin
+ln -s ../../usr/local/bin/python3 ${BUILD_DIR}/venv/bin/python3
+echo "include-system-site-packages = true" > ${BUILD_DIR}/venv/pyvenv.cfg

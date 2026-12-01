@@ -5,6 +5,7 @@ cd ${DIR}
 
 BUILD_DIR=${DIR}/../build/snap/home-assistant
 $BUILD_DIR/bin/python --version
+$BUILD_DIR/bin/python -c "from homeassistant.util.package import is_virtual_env; assert is_virtual_env()"
 $BUILD_DIR/bin/ffmpeg --help
 $BUILD_DIR/bin/ffprobe --help
 
