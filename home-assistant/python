@@ -8,4 +8,4 @@ LIBS=$LIBS:${DIR}/usr/local/lib
 export PYTHONPATH=$DIR/usr/src/homeassistant${PYTHONPATH:+:$PYTHONPATH}
 export PATH=${DIR}/home-assistant/bin:$PATH
 export CRYPTOGRAPHY_OPENSSL_NO_LEGACY=1
-${DIR}/lib/ld-musl-*.so* --library-path $LIBS ${DIR}/usr/local/bin/python3 "$@"
+${DIR}/lib/ld-musl-*.so* --library-path $LIBS ${DIR}/venv/bin/python3 "$@"
