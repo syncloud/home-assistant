@@ -2,12 +2,12 @@ local name = 'home-assistant';
 local version = '2026.11.3';
 local matter = '1.4.0';
 local nginx = '1.30.7';
-local platform = '26.06.01';
+local platform = '26.12.01';
 local playwright = 'v1.59.1-jammy';
 local store_publisher = 'stable-346';
 local python = '3.12-slim-bookworm';
-local distro_default = 'bookworm';
-local distros = ['bookworm', 'buster'];
+local distro_default = 'trixie';
+local distros = ['trixie', 'bookworm'];
 
 local build(arch, test_ui) = [
   {
@@ -47,7 +47,7 @@ local build(arch, test_ui) = [
              },
              {
                name: 'nginx test',
-               image: 'syncloud/platform-buster-' + arch + ':' + platform,
+               image: 'syncloud/platform-' + distro_default + ':' + platform,
                commands: [
                  './nginx/test.sh',
                ],
@@ -76,7 +76,7 @@ local build(arch, test_ui) = [
              },
              {
                name: 'home assistant test',
-               image: 'syncloud/platform-buster-' + arch + ':' + platform,
+               image: 'syncloud/platform-' + distro_default + ':' + platform,
                commands: [
                  './home-assistant/test.sh',
                ],
@@ -99,7 +99,7 @@ local build(arch, test_ui) = [
            ] + [
              {
                name: 'matter test ' + distro,
-               image: 'syncloud/platform-' + distro + '-' + arch + ':' + platform,
+               image: 'syncloud/platform-' + distro + ':' + platform,
                commands: [
                  './matter/test.sh',
                ],
@@ -116,7 +116,7 @@ local build(arch, test_ui) = [
            ] + [
              {
                name: 'otbr test ' + distro,
-               image: 'syncloud/platform-' + distro + '-' + arch + ':' + platform,
+               image: 'syncloud/platform-' + distro + ':' + platform,
                commands: [
                  './otbr/test.sh',
                ],
@@ -208,7 +208,7 @@ local build(arch, test_ui) = [
     services: [
       {
         name: name + '.' + distro + '.com',
-        image: 'syncloud/platform-' + distro + '-' + arch + ':' + platform,
+        image: 'syncloud/platform-' + distro + ':' + platform,
         privileged: true,
         entrypoint: ['/bin/sh', '-c', "mkdir -p /etc/systemd/system/snapd.service.d && printf '[Service]\\nExecStartPost=/bin/sh -c \"/usr/bin/snap set system refresh.hold=2099-01-01T00:00:00Z\"\\n' > /etc/systemd/system/snapd.service.d/disable-refresh.conf && exec /sbin/init"],
         volumes: [
